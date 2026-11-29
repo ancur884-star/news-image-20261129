@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Day — Sunday, 29 November 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #ddd6c4; }
+  .page {
+    width: 1024px; height: 1024px; margin: 0 auto; padding: 0 14px;
+    background: #f6f1e5; color: #1f2a44; overflow: hidden;
+    font-family: Georgia, 'Times New Roman', serif;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .sans { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+  /* ---- top bar ---- */
+  .topbar {
+    height: 28px; background: #1f2a44; color: #f6f1e5; margin: 0 -14px;
+    padding: 0 16px; display: flex; align-items: center; justify-content: space-between;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 2px;
+  }
+  .topbar .right { font-size: 10px; letter-spacing: 1.5px; font-weight: 600; }
+  /* ---- masthead ---- */
+  .masthead {
+    text-align: center; font-size: 44px; font-weight: 700; line-height: 1;
+    padding-top: 4px; color: #1f2a44; letter-spacing: 0.5px;
+  }
+  .masthead em { font-style: italic; color: #b3271e; }
+  /* ---- red sub-headline ---- */
+  .subhead {
+    text-align: center; color: #b3271e; font-size: 15px; font-weight: 700;
+    line-height: 1.25; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  .subhead span { color: #1f2a44; }
+  /* ---- region chips ---- */
+  .chips {
+    display: flex; justify-content: center; gap: 6px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  .chip {
+    border: 1.5px solid #1f2a44; border-radius: 20px; padding: 2px 9px;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px; color: #1f2a44;
+    background: #fffdf6;
+  }
+  .chip b { color: #b3271e; }
+  /* ---- timeline strip ---- */
+  .timeline {
+    background: #1f2a44; color: #f6f1e5; border-radius: 4px;
+    display: flex; align-items: stretch; overflow: hidden;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  .timeline .tlabel {
+    background: #b3271e; color: #fff; font-size: 10px; font-weight: 800;
+    letter-spacing: 1.5px; display: flex; align-items: center; padding: 0 10px;
+    white-space: nowrap;
+  }
+  .timeline .moments { display: flex; flex: 1; }
+  .moment { flex: 1; padding: 5px 7px; border-left: 1px solid #3a4a6b; }
+  .moment .t { font-size: 12px; font-weight: 800; color: #ffd9a0; display: block; }
+  .moment .e { font-size: 9px; line-height: 1.25; color: #e8e2d2; }
+  /* ---- featured grid ---- */
+  .featured { display: flex; flex-direction: column; gap: 5px; }
+  .frow { display: flex; gap: 8px; }
+  .card {
+    background: #fffdf6; border: 1px solid #d8d0ba; border-radius: 3px;
+    overflow: hidden; position: relative; display: flex; flex-direction: column;
+  }
+  .card .art { position: relative; flex: none; }
+  .card .art svg { display: block; width: 100%; }
+  .card.big { width: 244px; height: 202px; }
+  .card.big .art svg { height: 66px; }
+  .card.small { width: 193px; height: 152px; }
+  .card.small .art svg { height: 50px; }
+  .num {
+    position: absolute; top: 5px; left: 5px; width: 20px; height: 20px;
+    background: #b3271e; color: #fff; border-radius: 50%;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px; font-weight: 800; display: flex; align-items: center;
+    justify-content: center; z-index: 2; border: 1.5px solid #fff;
+  }
+  .card .body { padding: 5px 7px 4px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+  .dateline {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 8px; font-weight: 700; letter-spacing: 1px; color: #6b6353;
+  }
+  .meta { display: flex; gap: 4px; align-items: center; }
+  .pill {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 7.5px; font-weight: 800; letter-spacing: 0.8px; color: #fff;
+    padding: 1.5px 5px; border-radius: 3px; white-space: nowrap;
+  }
+  .pill.reported { background: #2e7d32; }
+  .pill.claim { background: #c47f00; }
+  .pill.ongoing { background: #d35400; }
+  .cat {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 8px; font-weight: 800; letter-spacing: 0.8px; white-space: nowrap;
+  }
+  .cat.world { color: #1f2a44; } .cat.me { color: #a3541f; }
+  .cat.europe { color: #2f5d8a; } .cat.asia { color: #7a3b8f; }
+  .cat.americas { color: #2e7d5b; } .cat.africa { color: #8a6d1f; }
+  .cat.oceania { color: #3f7d8a; }
+  .card h2 { font-size: 13.5px; line-height: 1.12; font-weight: 700; color: #1f2a44; }
+  .card.small h2 { font-size: 12px; }
+  .card p {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 9.5px; line-height: 1.3; color: #3a3a3a;
+  }
+  .card.small p { font-size: 9px; }
+  .src {
+    margin-top: auto; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 7.5px; color: #8a8271; letter-spacing: 0.3px;
+  }
+  /* ---- day in numbers panel ---- */
+  .numbers {
+    width: 240px; height: 202px; background: #1f2a44; color: #f6f1e5;
+    border-radius: 3px; padding: 7px 10px; flex: none;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  .numbers h3 {
+    font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: #ffd9a0;
+    border-bottom: 1px solid #3a4a6b; padding-bottom: 4px; margin-bottom: 4px;
+  }
+  .numbers .row { display: flex; gap: 8px; margin-bottom: 3px; align-items: baseline; }
+  .numbers .n { font-size: 17px; font-weight: 800; color: #fff; white-space: nowrap; font-family: Georgia, serif; }
+  .numbers .d { font-size: 8.5px; line-height: 1.25; color: #d5cfbd; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <div>THE WORLD IN ONE DAY</div>
+    <div class="right">29 STORIES &middot; 7 REGIONS &middot; ALL FROM THIS ONE DAY</div>
+  </div>
+
+  <div class="masthead">Sunday, <em>29 November</em> 2026</div>
+
+  <div class="subhead">OPEC+ sets 2027 oil quotas <span>&middot;</span> Tanker burns after Hormuz mine strike <span>&middot;</span> Shenzhou capsule targets historic return</div>
+
+  <div class="chips">
+    <span class="chip">ASIA <b>9</b></span>
+    <span class="chip">MIDDLE EAST <b>5</b></span>
+    <span class="chip">EUROPE <b>5</b></span>
+    <span class="chip">WORLD <b>5</b></span>
+    <span class="chip">AMERICAS <b>3</b></span>
+    <span class="chip">AFRICA <b>1</b></span>
+    <span class="chip">OCEANIA <b>1</b></span>
+  </div>
+
+  <div class="timeline">
+    <div class="tlabel">UTC TIMELINE</div>
+    <div class="moments">
+      <div class="moment"><span class="t">08:00</span><span class="e">Netanyahu &amp; Eisenkot unity talks open, Herzliya</span></div>
+      <div class="moment"><span class="t">~11:00</span><span class="e">OPEC+ ministers meet on 2027 quotas (hour approx.)</span></div>
+      <div class="moment"><span class="t">14:00</span><span class="e">Venus peaks at &minus;4.4; Nuclear Ban Week opens, New York</span></div>
+      <div class="moment"><span class="t">16:40</span><span class="e">South Africa v France kick off, Twickenham</span></div>
+      <div class="moment"><span class="t">21:06</span><span class="e">Shenzhou-23 landing window opens (projected)</span></div>
+      <div class="moment"><span class="t">23:00</span><span class="e">ICE Brent crude futures reopen after OPEC+</span></div>
+    </div>
+  </div>
+
+  <div class="featured">
+    <div class="frow">
+      <!-- 1 OPEC+ -->
+      <div class="card big">
+        <div class="art">
+          <span class="num">1</span>
+          <svg viewBox="0 0 244 66" preserveAspectRatio="xMidYMid slice">
+            <rect width="244" height="66" fill="#22304f"/>
+            <circle cx="212" cy="14" r="9" fill="#f4d35e"/>
+            <rect x="0" y="52" width="244" height="14" fill="#1a2438"/>
+            <path d="M28 52 L44 16 L60 52 M44 16 L44 52 M34 40 L54 40 M38 30 L50 30" stroke="#e8e2d2" stroke-width="3" fill="none"/>
+            <circle cx="44" cy="13" r="2.5" fill="#e8e2d2"/>
+            <rect x="42" y="10" width="4" height="8" fill="#e8e2d2"/>
+            <rect x="78" y="38" width="16" height="14" rx="2" fill="#b3271e"/>
+            <rect x="98" y="38" width="16" height="14" rx="2" fill="#d9a400"/>
+            <rect x="118" y="38" width="16" height="14" rx="2" fill="#2e7d5b"/>
+            <polyline points="150,50 168,40 182,44 200,26 222,18" stroke="#ff6b5e" stroke-width="3" fill="none"/>
+            <circle cx="222" cy="18" r="3" fill="#ff6b5e"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="dateline">VIENNA, AUSTRIA</div>
+          <div class="meta"><span class="pill ongoing">ONGOING</span><span class="cat world">WORLD &middot; ENERGY</span></div>
+          <h2>OPEC+ sets 2027 oil quotas</h2>
+          <p>Twenty-one nations meet to fix next year&rsquo;s output limits and capacity baselines after Gulf supply shocks.</p>
+          <div class="src">Reuters / S&amp;P Global / IEA &middot; starts ~11:00 UTC; Brent reopens 23:00 UTC</div>
+        </div>
+      </div>
+
+      <!-- 2 Tanker mine strike -->
+      <div class="card big">
+        <div class="art">
+          <span class="num">2</span>
+          <svg viewBox="0 0 244 66" preserveAspectRatio="xMidYMid slice">
+            <rect width="244" height="66" fill="#7fb3d5"/>
+            <rect x="0" y="46" width="244" height="20" fill="#2f5d8a"/>
+            <path d="M0 50 Q20 46 40 50 T80 50 T120 50 T160 50 T200 50 T244 50" stroke="#9cc3de" stroke-width="2" fill="none"/>
+            <rect x="52" y="26" width="120" height="16" rx="2" fill="#1f2a44"/>
+            <rect x="60" y="14" width="26" height="12" fill="#e8e2d2"/>
+            <rect x="92" y="18" width="34" height="8" fill="#b3271e"/>
+            <rect x="130" y="18" width="34" height="8" fill="#d9a400"/>
+            <rect x="168" y="22" width="4" height="20" fill="#1f2a44"/>
+            <path d="M186 22 Q192 8 200 14 Q206 4 210 16 Q218 10 214 24 Q206 30 194 28 Q186 28 186 22" fill="#ff8c1a"/>
+            <path d="M194 26 Q198 18 202 22 Q206 16 206 26 Q202 30 198 30 Q194 30 194 26" fill="#ffd23e"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="dateline">TEHRAN, IRAN</div>
+          <div class="meta"><span class="pill claim">CLAIM</span><span class="cat me">MIDDLE EAST &middot; SHIPPING</span></div>
+          <h2>Tanker burns after mine strike</h2>
+          <p>Iran&rsquo;s army says a tanker caught fire and stopped after hitting a mine east of Hormuz; two others turned back.</p>
+          <div class="src">Anadolu Agency / Indian Express &middot; no ship names, no casualties reported</div>
+        </div>
+      </div>
+
+      <!-- 3 Hijack -->
+      <div class="card big">
+        <div class="art">
+          <span class="num">3</span>
+          <svg viewBox="0 0 244 66" preserveAspectRatio="xMidYMid slice">
+            <rect width="244" height="66" fill="#8fc1e3"/>
+            <rect x="0" y="48" width="244" height="18" fill="#2f5d8a"/>
+            <path d="M0 52 Q20 48 40 52 T80 52 T120 52 T160 52 T200 52 T244 52" stroke="#b7d7ea" stroke-width="2" fill="none"/>
+            <rect x="30" y="28" width="110" height="16" rx="2" fill="#5b4636"/>
+            <rect x="40" y="16" width="22" height="12" fill="#e8e2d2"/>
+            <rect x="66" y="20" width="30" height="8" fill="#d9a400"/>
+            <rect x="100" y="20" width="30" height="8" fill="#b3271e"/>
+            <rect x="136" y="12" width="3" height="16" fill="#1f2a44"/>
+            <path d="M139 12 L152 16 L139 20 Z" fill="#b3271e"/>
+            <path d="M168 46 L196 46 L192 56 L172 56 Z" fill="#1f2a44"/>
+            <circle cx="182" cy="42" r="3" fill="#1f2a44"/>
+            <path d="M168 46 Q182 38 196 46" stroke="#fff" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="dateline">BALHAF, YEMEN</div>
+          <div class="meta"><span class="pill reported">REPORTED</span><span class="cat me">MIDDLE EAST &middot; SHIPPING</span></div>
+          <h2>Cargo ship hijacked off Yemen</h2>
+          <p>Gunmen seize the bulk carrier SW Balhaf about 64 nautical miles south-west of Balhaf, UKMTO reports.</p>
+          <div class="src">UKMTO / IMF PortWatch via Straits Daily Brief</div>
+        </div>
+      </div>
+
+      <!-- Day in Numbers -->
+      <div class="numbers">
+        <h3>THE DAY IN NUMBERS</h3>
+        <div class="row"><span class="n">3.8M</span><span class="d">IEA 2027 oil supply overhang over the OPEC+ talks</span></div>
+        <div class="row"><span class="n">64 nm</span><span class="d">off Yemen, where the SW Balhaf was seized (UKMTO)</span></div>
+        <div class="row"><span class="n">21</span><span class="d">countries in the OPEC+ coalition meeting on quotas</span></div>
+        <div class="row"><span class="n">8 mo</span><span class="d">early for Spain&rsquo;s snap election</span></div>
+        <div class="row"><span class="n">4</span><span class="d">justices dissenting over the Duterte arrest ruling</span></div>
+        <div class="row"><span class="n">&minus;4.4</span><span class="d">Venus at its peak &mdash; brightest until July 2028</span></div>
+      </div>
+
+    </div>
+    <div class="frow">
+      <!-- 4 Unity talks -->
+      <div class="card small">
+        <div class="art">
+          <span class="num">4</span>
+          <svg viewBox="0 0 193 50" preserveAspectRatio="xMidYMid slice">
+            <rect width="193" height="50" fill="#e9dfc9"/>
+            <rect x="0" y="40" width="193" height="10" fill="#cbbf9f"/>
+            <rect x="62" y="30" width="70" height="5" fill="#8a6d3b"/>
+            <rect x="66" y="35" width="4" height="6" fill="#8a6d3b"/>
+            <rect x="126" y="35" width="4" height="6" fill="#8a6d3b"/>
+            <circle cx="82" cy="20" r="7" fill="#2f5d8a"/>
+            <rect x="74" y="27" width="16" height="5" fill="#2f5d8a"/>
+            <circle cx="114" cy="20" r="7" fill="#b3271e"/>
+            <rect x="106" y="27" width="16" height="5" fill="#b3271e"/>
+            <rect x="20" y="8" width="18" height="12" fill="#fff"/>
+            <path d="M20 12 L38 12 M20 16 L38 16" stroke="#2f5d8a" stroke-width="2"/>
+            <rect x="156" y="8" width="18" height="12" fill="#fff"/>
+            <path d="M156 12 L174 12 M156 16 L174 16" stroke="#b3271e" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="dateline">HERZLIYA, ISRAEL</div>
+          <div class="meta"><span class="pill ongoing">ONGOING</span><span class="cat me">MIDDLE EAST &middot; POLITICS</span></div>
+          <h2>Netanyahu, Eisenkot hold unity talks</h2>
+          <p>Rival leaders meet on a rotation deal for the premiership as the government gets a 14-day extension.</p>
+          <div class="src">Anadolu / Straits Times &middot; 08:00 UTC</div>
+        </div>
+      </div>
+
+      <!-- 5 Missile pad -->
+      <div class="card small">
+        <div class="art">
+          <span class="num">5</span>
+          <svg viewBox="0 0 193 50" preserveAspectRatio="xMidYMid slice">
+            <rect width="193" height="50" fill="#e8c98a"/>
+            <circle cx="168" cy="10" r="7" fill="#f4d35e"/>
+            <rect x="0" y="38" width="193" height="12" fill="#c9a45e"/>
+            <path d="M20 40 L60 40 L60 34 L120 34 L120 40" stroke="#5b4636" stroke-width="3" fill="none"/>
+            <circle cx="34" cy="42" r="4" fill="#1f2a44"/>
+            <circle cx="52" cy="42" r="4" fill="#1f2a44"/>
+            <rect x="96" y="12" width="5" height="24" fill="#1f2a44" transform="rotate(28 98 24)"/>
+            <path d="M138 8 L144 16 L152 8 L146 18 L156 14 L146 22 L152 30 L142 24 L140 32 L134 24 L124 28 L132 20 L122 18 L134 14 Z" fill="#ff8c1a"/>
+            <circle cx="139" cy="19" r="4" fill="#ffd23e"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="dateline">SAADA, YEMEN</div>
+          <div class="meta"><span class="pill claim">CLAIM</span><span class="cat me">MIDDLE EAST &middot; CONFLICT</span></div>
+          <h2>Saudi coalition destroys missile pad</h2>
+          <p>The coalition says it wiped out a Houthi ballistic-missile launch pad in Saada used in a Jazan attack.</p>
+          <div class="src">Sabq / Indian Express</div>
+        </div>
+      </div>
+
+      <!-- 6 Spain vote -->
+      <div class="card small">
+        <div class="art">
+          <span class="num">6</span>
+          <svg viewBox="0 0 193 50" preserveAspectRatio="xMidYMid slice">
+            <rect width="193" height="50" fill="#f2ead6"/>
+            <rect x="0" y="0" width="193" height="9" fill="#c60b1e"/>
+            <rect x="0" y="9" width="193" height="9" fill="#ffc400"/>
+            <rect x="0" y="18" width="193" height="9" fill="#c60b1e"/>
+            <rect x="70" y="24" width="54" height="22" rx="2" fill="#1f2a44"/>
+            <rect x="92" y="20" width="10" height="8" fill="#fff" transform="rotate(8 97 24)"/>
+            <path d="M78 38 L88 46 L118 32" stroke="#fff" stroke-width="0" fill="none"/>
+            <path d="M80 36 L88 44 L116 30" stroke="#2e7d32" stroke-width="3" fill="none"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="dateline">MADRID, SPAIN</div>
+          <div class="meta"><span class="pill ongoing">ONGOING</span><span class="cat europe">EUROPE &middot; ELECTION</span></div>
+          <h2>Spain votes in snap election</h2>
+          <p>Voters choose a new parliament eight months early after a 54-day campaign set off by an October decree.</p>
+          <div class="src">Anadolu Agency</div>
+        </div>
+      </div>
+
+      <!-- 7 Shenzhou -->
+      <div class="card small">
+        <div class="art">
+          <span class="num">7</span>
+          <svg viewBox="0 0 193 50" preserveAspectRatio="xMidYMid slice">
+            <rect width="193" height="50" fill="#141c2e"/>
+            <circle cx="20" cy="10" r="1.6" fill="#fff"/><circle cx="52" cy="7" r="1.2" fill="#fff"/>
+            <circle cx="150" cy="8" r="1.6" fill="#fff"/><circle cx="176" cy="16" r="1.2" fill="#fff"/>
+            <circle cx="120" cy="6" r="1.2" fill="#fff"/><circle cx="86" cy="14" r="1.2" fill="#fff"/>
+            <path d="M72 18 Q97 2 122 18 Q110 26 97 26 Q84 26 72 18" fill="#ff6b5e"/>
+            <path d="M97 26 L88 34 M97 26 L97 34 M97 26 L106 34" stroke="#e8e2d2" stroke-width="1.5"/>
+            <rect x="86" y="33" width="22" height="12" rx="5" fill="#e8e2d2"/>
+            <rect x="90" y="36" width="14" height="3" fill="#b3271e"/>
+            <path d="M10 46 Q60 40 110 46 T193 46" stroke="#3a4a6b" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="dateline">DONGFENG, CHINA</div>
+          <div class="meta"><span class="pill ongoing">ONGOING</span><span class="cat asia">ASIA &middot; SPACE</span></div>
+          <h2>Shenzhou capsule targets historic return</h2>
+          <p>The capsule is due back in a 21:06&ndash;21:36 UTC window, bringing home Hong Kong&rsquo;s first taikonaut and Pakistan&rsquo;s first astronaut.</p>
+          <div class="src">SpacePolicyOnline &middot; landing window projected, not confirmed</div>
+        </div>
+      </div>
+
+      <!-- 8 Eight nations -->
+      <div class="card small">
+        <div class="art">
+          <span class="num">8</span>
+          <svg viewBox="0 0 193 50" preserveAspectRatio="xMidYMid slice">
+            <rect width="193" height="50" fill="#dde8ec"/>
+            <rect x="76" y="14" width="42" height="26" rx="2" fill="#fff" stroke="#1f2a44" stroke-width="1.5"/>
+            <path d="M84 22 L110 22 M84 27 L110 27 M84 32 L100 32" stroke="#1f2a44" stroke-width="2"/>
+            <circle cx="97" cy="8" r="3" fill="#b3271e"/>
+            <circle cx="76" cy="15" r="3" fill="#2f5d8a"/><circle cx="118" cy="15" r="3" fill="#2e7d5b"/>
+            <circle cx="70" cy="28" r="3" fill="#d9a400"/><circle cx="124" cy="28" r="3" fill="#7a3b8f"/>
+            <circle cx="80" cy="42" r="3" fill="#a3541f"/><circle cx="114" cy="42" r="3" fill="#3f7d8a"/>
+            <circle cx="97" cy="46" r="3" fill="#2e7d32"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="dateline">MULTILATERAL</div>
+          <div class="meta"><span class="pill reported">REPORTED</span><span class="cat world">WORLD &middot; DIPLOMACY</span></div>
+          <h2>Eight nations urge 2027 Palestinian elections</h2>
+          <p>Canada, Britain and six partners call for Palestinian elections next year on the UN solidarity day.</p>
+          <div class="src">Anadolu / Sunday Guardian Live</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="frow">
+      <!-- 9 Philippine court -->
+      <div class="card small">
+        <div class="art">
+          <span class="num">9</span>
+          <svg viewBox="0 0 193 50" preserveAspectRatio="xMidYMid slice">
+            <rect width="193" height="50" fill="#e6ddc8"/>
+            <rect x="0" y="42" width="193" height="8" fill="#cbbf9f"/>
+            <rect x="94" y="10" width="5" height="32" fill="#8a6d3b"/>
+            <rect x="70" y="8" width="54" height="4" fill="#8a6d3b"/>
+            <path d="M74 12 L66 26 M74 12 L82 26" stroke="#8a6d3b" stroke-width="2"/>
+            <path d="M62 26 Q74 34 86 26 Z" fill="#b3271e"/>
+            <path d="M120 12 L112 26 M120 12 L128 26" stroke="#8a6d3b" stroke-width="2"/>
+            <path d="M108 26 Q120 34 132 26 Z" fill="#2f5d8a"/>
+            <circle cx="97" cy="7" r="3" fill="#d9a400"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="dateline">MANILA, PHILIPPINES</div>
+          <div class="meta"><span class="pill reported">REPORTED</span><span class="cat asia">ASIA &middot; COURTS</span></div>
+          <h2>Philippine court splits over Duterte</h2>
+          <p>Four justices dissent from the ruling on Duterte&rsquo;s arrest as his trial is set to open on Monday.</p>
+          <div class="src">The Manila Times &middot; trial opens Mon 30 Nov</div>
+        </div>
+      </div>
+
+      <!-- 10 Swiss vote -->
+      <div class="card small">
+        <div class="art">
+          <span class="num">10</span>
+          <svg viewBox="0 0 193 50" preserveAspectRatio="xMidYMid slice">
+            <rect width="193" height="50" fill="#f2ead6"/>
+            <rect x="76" y="10" width="42" height="30" rx="2" fill="#da291c"/>
+            <rect x="93" y="16" width="8" height="18" fill="#fff"/>
+            <rect x="85" y="24" width="24" height="8" fill="#fff"/>
+            <path d="M20 12 L26 18 M20 18 L26 12" stroke="#d9a400" stroke-width="2"/>
+            <path d="M150 8 L156 14 M150 14 L156 8" stroke="#2f5d8a" stroke-width="2"/>
+            <circle cx="34" cy="34" r="2" fill="#b3271e"/><circle cx="160" cy="34" r="2" fill="#d9a400"/>
+            <path d="M42 10 L46 16 M42 16 L46 10" stroke="#2e7d5b" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="dateline">BERN, SWITZERLAND</div>
+          <div class="meta"><span class="pill ongoing">ONGOING</span><span class="cat europe">EUROPE &middot; REFERENDUM</span></div>
+          <h2>Swiss vote on arms, fireworks</h2>
+          <p>A national referendum decides fireworks limits and weapons-export rules; no results yet.</p>
+          <div class="src">Anadolu Agency</div>
+        </div>
+      </div>
+
+      <!-- 11 Canada court -->
+      <div class="card small">
+        <div class="art">
+          <span class="num">11</span>
+          <svg viewBox="0 0 193 50" preserveAspectRatio="xMidYMid slice">
+            <rect width="193" height="50" fill="#dfe9e4"/>
+            <path d="M48 14 L97 6 L146 14 L146 20 L48 20 Z" fill="#8a6d3b"/>
+            <rect x="56" y="22" width="7" height="18" fill="#e8e2d2"/>
+            <rect x="75" y="22" width="7" height="18" fill="#e8e2d2"/>
+            <rect x="94" y="22" width="7" height="18" fill="#e8e2d2"/>
+            <rect x="113" y="22" width="7" height="18" fill="#e8e2d2"/>
+            <rect x="132" y="22" width="7" height="18" fill="#e8e2d2"/>
+            <rect x="48" y="40" width="98" height="5" fill="#8a6d3b"/>
+            <path d="M160 10 L162 15 L167 13 L165 18 L170 18 L165 22 L168 27 L160 23 L152 27 L155 22 L150 18 L155 18 L153 13 L158 15 Z" fill="#b3271e"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="dateline">OTTAWA, CANADA</div>
+          <div class="meta"><span class="pill reported">REPORTED</span><span class="cat americas">AMERICAS &middot; COURTS</span></div>
+          <h2>Canada court upholds Quebec symbol ban</h2>
+          <p>The top court backs Quebec&rsquo;s secularism law barring visible religious symbols for public workers.</p>
+          <div class="src">Indian Express &middot; no vote split given</div>
+        </div>
+      </div>
+
+      <!-- 12 Algeria count -->
+      <div class="card small">
+        <div class="art">
+          <span class="num">12</span>
+          <svg viewBox="0 0 193 50" preserveAspectRatio="xMidYMid slice">
+            <rect width="193" height="50" fill="#e9dfc9"/>
+            <rect x="66" y="20" width="62" height="24" rx="2" fill="#2e7d5b"/>
+            <rect x="90" y="14" width="14" height="10" fill="#fff" transform="rotate(6 97 19)"/>
+            <path d="M74 32 L80 38 L92 28" stroke="#fff" stroke-width="3" fill="none"/>
+            <path d="M100 32 L106 38 L118 28" stroke="#ffd23e" stroke-width="3" fill="none"/>
+            <circle cx="30" cy="16" r="6" fill="#b3271e"/>
+            <circle cx="164" cy="16" r="6" fill="#2f5d8a"/>
+            <path d="M26 16 L34 16 M30 12 L30 20" stroke="#fff" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="dateline">ALGIERS, ALGERIA</div>
+          <div class="meta"><span class="pill ongoing">ONGOING</span><span class="cat africa">AFRICA &middot; ELECTION</span></div>
+          <h2>Algeria counts local election ballots</h2>
+          <p>Polls close and the count begins in local elections, with no turnout or seat figures yet.</p>
+          <div class="src">Anadolu Agency</div>
+        </div>
+      </div>
+
+      <!-- 13 Rugby final -->
+      <div class="card small">
+        <div class="art">
+          <span class="num">13</span>
+          <svg viewBox="0 0 193 50" preserveAspectRatio="xMidYMid slice">
+            <rect width="193" height="50" fill="#3f7d4a"/>
+            <path d="M0 12 L193 12 M0 38 L193 38" stroke="#fff" stroke-width="1.5" opacity="0.7"/>
+            <path d="M60 12 L60 38 M133 12 L133 38" stroke="#fff" stroke-width="1.5" opacity="0.7"/>
+            <path d="M60 8 L60 26 M52 8 L68 8 M52 26 L68 26" stroke="#fff" stroke-width="2.5" fill="none"/>
+            <path d="M133 8 L133 26 M125 8 L141 8 M125 26 L141 26" stroke="#fff" stroke-width="2.5" fill="none"/>
+            <ellipse cx="97" cy="26" rx="13" ry="8" fill="#5b4636" transform="rotate(-20 97 26)"/>
+            <path d="M88 20 Q97 26 106 32" stroke="#e8e2d2" stroke-width="1.5" fill="none"/>
+            <path d="M164 30 L172 30 L170 40 L166 40 Z" fill="#d9a400"/>
+            <rect x="162" y="28" width="12" height="3" fill="#d9a400"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="dateline">LONDON, UNITED KINGDOM</div>
+          <div class="meta"><span class="pill ongoing">ONGOING</span><span class="cat europe">EUROPE &middot; SPORT</span></div>
+          <h2>Springboks face France in final</h2>
+          <p>South Africa meet France at Twickenham in the first Nations Championship Grand Final, kicking off 16:40 UTC.</p>
+          <div class="src">Evening Standard &middot; 48 prior Tests, 29&ndash;13&ndash;6</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <style>
+    /* ---- also on ---- */
+    .also { border-top: 2px solid #1f2a44; padding-top: 4px; }
+    .also-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+    .also-head h3 { font-size: 13px; font-weight: 800; letter-spacing: 1.5px; color: #1f2a44; }
+    .also-head .legend { font-size: 8.5px; color: #6b6353; letter-spacing: 0.5px; }
+    .also-grid { display: flex; gap: 18px; margin-top: 3px; }
+    .also-col { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .also-item {
+      display: flex; align-items: baseline; gap: 5px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 9.5px; line-height: 1.25; color: #2b2b2b;
+    }
+    .also-item .n {
+      background: #b3271e; color: #fff; font-size: 8px; font-weight: 800;
+      min-width: 15px; height: 13px; display: inline-flex; align-items: center;
+      justify-content: center; border-radius: 2px; flex: none; transform: translateY(1px);
+    }
+    .also-item .st { font-size: 7px; font-weight: 800; letter-spacing: 0.5px; flex: none; }
+    .also-item .st.reported { color: #2e7d32; }
+    .also-item .st.claim { color: #c47f00; }
+    .also-item .st.ongoing { color: #d35400; }
+    .also-item .src2 { color: #8a8271; font-size: 8px; white-space: nowrap; }
+    /* ---- bottom row: map + date check ---- */
+    .bottom { display: flex; gap: 8px; }
+    .mapbox {
+      width: 560px; flex: none; border: 1px solid #d8d0ba; border-radius: 3px;
+      background: #fffdf6; padding: 5px 8px 3px;
+    }
+    .mapbox h3, .datecheck h3 {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: #1f2a44;
+    }
+    .mapbox h3 span { color: #b3271e; }
+    .mapbox svg { display: block; width: 100%; }
+    .datecheck {
+      flex: 1; border: 2px solid #b3271e; border-radius: 3px; background: #fdf3f2;
+      padding: 6px 9px;
+    }
+    .datecheck h3 { color: #b3271e; }
+    .datecheck p {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 9px; line-height: 1.35; color: #3a3a3a; margin-top: 3px;
+    }
+    .datecheck p b { color: #1f2a44; }
+    /* ---- footer ---- */
+    .footer {
+      border-top: 1px solid #d8d0ba; padding-top: 3px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 8.5px; line-height: 1.3; color: #6b6353; text-align: center;
+    }
+    .footer b { color: #1f2a44; }
+  </style>
+
+  <div class="also">
+    <div class="also-head">
+      <h3>ALSO ON 29 NOVEMBER</h3>
+      <div class="legend">REPORTED <span style="color:#2e7d32">&#9632;</span> &nbsp;CLAIM <span style="color:#c47f00">&#9632;</span> &nbsp;ONGOING <span style="color:#d35400">&#9632;</span></div>
+    </div>
+    <div class="also-grid">
+      <div class="also-col">
+        <div class="also-item"><span class="n">14</span><span>Israeli forces shoot three Palestinians, seize West Bank homes</span><span class="st reported">REPORTED</span><span class="src2">Anadolu</span></div>
+        <div class="also-item"><span class="n">15</span><span>Ex-PM Hasina eyes return to Bangladesh via land border</span><span class="st reported">REPORTED</span><span class="src2">Indian Express</span></div>
+        <div class="also-item"><span class="n">16</span><span>Modi hails &ldquo;nari shakti&rdquo; as opposition attacks delimitation plan</span><span class="st reported">REPORTED</span><span class="src2">Indian Express</span></div>
+        <div class="also-item"><span class="n">17</span><span>Five more Chhattisgarh villages bar entry of pastors</span><span class="st reported">REPORTED</span><span class="src2">Indian Express</span></div>
+        <div class="also-item"><span class="n">18</span><span>New law university campus becomes flashpoint in Jammu and Kashmir</span><span class="st reported">REPORTED</span><span class="src2">Indian Express</span></div>
+        <div class="also-item"><span class="n">19</span><span>Teodoro urges Manila to raise Chinese bomber flight with Beijing</span><span class="st reported">REPORTED</span><span class="src2">Manila Times</span></div>
+        <div class="also-item"><span class="n">20</span><span>Gilas Pilipinas face Iran in FIBA World Cup qualifier</span><span class="st ongoing">ONGOING</span><span class="src2">Manila Times</span></div>
+        <div class="also-item"><span class="n">21</span><span>Australia meet Jordan in FIBA World Cup Group E qualifier</span><span class="st ongoing">ONGOING</span><span class="src2">Manila Times</span></div>
+      </div>
+      <div class="also-col">
+        <div class="also-item"><span class="n">22</span><span>Thailand warns of two days of persistent rain, 29&ndash;30 Nov</span><span class="st reported">REPORTED</span><span class="src2">The Nation</span></div>
+        <div class="also-item"><span class="n">23</span><span>Gukesh&rsquo;s prep surprises Sindarov; chess title Game 4 drawn</span><span class="st reported">REPORTED</span><span class="src2">Indian Express</span></div>
+        <div class="also-item"><span class="n">24</span><span>UN and civil society mark Palestine solidarity day</span><span class="st reported">REPORTED</span><span class="src2">Sunday Guardian</span></div>
+        <div class="also-item"><span class="n">25</span><span>Venus peaks at &minus;4.4 magnitude, brightest until July 2028</span><span class="st reported">REPORTED</span><span class="src2">Starlust</span></div>
+        <div class="also-item"><span class="n">26</span><span>Nuclear Ban Week and forum open in New York</span><span class="st ongoing">ONGOING</span><span class="src2">ICANW</span></div>
+        <div class="also-item"><span class="n">27</span><span>M0.5 quake a mile west of Alaska&rsquo;s Mt. Spurr</span><span class="st reported">REPORTED</span><span class="src2">Alaska Eq. Center</span></div>
+        <div class="also-item"><span class="n">28</span><span>Arsenal host Manchester City at the Emirates</span><span class="st ongoing">ONGOING</span><span class="src2">Evening Standard</span></div>
+        <div class="also-item"><span class="n">29</span><span>Everton host Liverpool in the Merseyside derby</span><span class="st ongoing">ONGOING</span><span class="src2">Evening Standard</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="mapbox">
+      <h3>WHERE IT HAPPENED <span>&middot; NUMBERED PINS = FEATURED STORIES 1&ndash;13</span></h3>
+      <svg viewBox="0 0 544 110">
+        <rect width="544" height="110" fill="#f2ecd9"/>
+        <g stroke="#e0d6b8" stroke-width="1">
+          <line x1="0" y1="18" x2="544" y2="18"/><line x1="0" y1="37" x2="544" y2="37"/>
+          <line x1="0" y1="55" x2="544" y2="55"/><line x1="0" y1="73" x2="544" y2="73"/>
+          <line x1="91" y1="0" x2="91" y2="110"/><line x1="181" y1="0" x2="181" y2="110"/>
+          <line x1="272" y1="0" x2="272" y2="110"/><line x1="363" y1="0" x2="363" y2="110"/>
+          <line x1="453" y1="0" x2="453" y2="110"/>
+        </g>
+        <g fill="#d8cda9" stroke="#bfae7d" stroke-width="0.8">
+          <polygon points="15,15 91,12 144,18 181,21 159,32 150,38 121,43 98,35 83,26 45,18"/>
+          <polygon points="185,8 200,6 205,12 192,16 182,12"/>
+          <polygon points="170,48 185,46 200,52 205,62 198,78 188,92 178,84 168,66 166,54"/>
+          <polygon points="265,30 290,26 315,30 325,40 320,55 310,72 295,82 282,72 272,55 262,42"/>
+          <polygon points="280,18 320,10 380,8 450,6 510,10 530,18 520,28 490,32 450,38 425,52 415,58 405,50 390,40 350,34 320,30 295,26"/>
+          <polygon points="440,70 470,66 495,70 490,82 460,86 440,78"/>
+          <polygon points="268,18 274,16 276,20 270,22"/>
+        </g>
+        <g fill="#d8cda9"><circle cx="490" cy="26" r="2"/><circle cx="496" cy="31" r="2"/><circle cx="500" cy="36" r="1.6"/><circle cx="520" cy="84" r="1.8"/><circle cx="524" cy="90" r="1.8"/></g>
+        <g font-family="Helvetica Neue, Arial, sans-serif" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">
+          <g><circle cx="300" cy="24" r="6.5" fill="#b3271e" stroke="#fff" stroke-width="1.2"/><text x="300" y="27">1</text></g>
+          <g><circle cx="352" cy="32" r="6.5" fill="#b3271e" stroke="#fff" stroke-width="1.2"/><text x="352" y="35">2</text></g>
+          <g><circle cx="350" cy="49" r="6.5" fill="#b3271e" stroke="#fff" stroke-width="1.2"/><text x="350" y="52">3</text></g>
+          <g><circle cx="325" cy="35" r="6.5" fill="#b3271e" stroke="#fff" stroke-width="1.2"/><text x="325" y="38">4</text></g>
+          <g><circle cx="334" cy="45" r="6.5" fill="#b3271e" stroke="#fff" stroke-width="1.2"/><text x="334" y="48">5</text></g>
+          <g><circle cx="267" cy="30" r="6.5" fill="#b3271e" stroke="#fff" stroke-width="1.2"/><text x="267" y="33">6</text></g>
+          <g><circle cx="424" cy="30" r="6.5" fill="#b3271e" stroke="#fff" stroke-width="1.2"/><text x="424" y="33">7</text></g>
+          <g><circle cx="164" cy="34" r="6.5" fill="#b3271e" stroke="#fff" stroke-width="1.2"/><text x="164" y="37">8</text></g>
+          <g><circle cx="455" cy="46" r="6.5" fill="#b3271e" stroke="#fff" stroke-width="1.2"/><text x="455" y="49">9</text></g>
+          <g><circle cx="286" cy="28" r="6.5" fill="#b3271e" stroke="#fff" stroke-width="1.2"/><text x="286" y="31">10</text></g>
+          <g><circle cx="150" cy="22" r="6.5" fill="#b3271e" stroke="#fff" stroke-width="1.2"/><text x="150" y="25">11</text></g>
+          <g><circle cx="277" cy="34" r="6.5" fill="#b3271e" stroke="#fff" stroke-width="1.2"/><text x="277" y="37">12</text></g>
+          <g><circle cx="268" cy="20" r="6.5" fill="#b3271e" stroke="#fff" stroke-width="1.2"/><text x="268" y="23">13</text></g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="datecheck">
+      <h3>DATE CHECK &mdash; LEFT OUT ON PURPOSE</h3>
+      <p>Every story on this page happened or was first reported on <b>Sunday, 29 November 2026 (UTC)</b>. These big stories were talked about on the 29th but happened on an earlier day, so they are <b>not</b> on this page:</p>
+      <p><b>LA M5.0 quake</b> &mdash; 28 Nov &middot; <b>Kamchatka M6.2</b> &mdash; 28 Nov UTC &middot; <b>Myanmar airstrikes, 30 killed</b> &mdash; 28 Nov &middot; <b>UK DWP cyberattack</b> &mdash; 28 Nov &middot; <b>Macy&rsquo;s parade</b> &mdash; 28 Nov &middot; <b>Lukoil deal</b> &mdash; 27 Nov &middot; <b>Cairo Ring Road fire</b> &mdash; 25&ndash;26 Nov &middot; <b>MSF Gaza workers</b> &mdash; 27 Nov.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <b>HOW SURE:</b> REPORTED = carried by the day&rsquo;s wires or officials &middot; CLAIM = one side&rsquo;s account, labelled as such &middot; ONGOING = still unfolding &middot; Scenes are drawn illustrations, not photographs. &middot; Sources as named on each story; numbers verified against the day&rsquo;s reporting.
+  </div>
+
+</div>
+</body>
+</html>
